@@ -1,0 +1,4 @@
+interface:
+  display_name: "差旅费报销单"
+  short_description: "核对发票和出差日期，分类计算津贴与报销总额，生成半页报销单"
+  default_prompt: "用 $travel-reimbursement-cn 核对这批差旅发票，按确认的日标准计算津贴，生成报销单和 A4 双票版。"
