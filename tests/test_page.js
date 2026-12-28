@@ -1,0 +1,22 @@
+// Run with Node. Only evaluate the bundled, pure calculation functions.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const dir = path.resolve(__dirname,'../skills/travel-reimbursement-cn/assets');
+const source = fs.readFileSync(path.join(dir,'reimbursement.html'),'utf8').split('<script>')[1].split('</script>')[0];
+new vm.Script(source);
+const ctx = {};
+vm.runInNewContext(source.slice(0,source.indexOf('function draw('))+';this.sample=demo;',ctx);
+const data = JSON.parse(fs.readFileSync(path.join(dir,'example.json'),'utf8'));
+assert.equal(JSON.stringify(ctx.sample), JSON.stringify(data));
+let result=ctx.calculate(data);
+assert.equal(result.total,153265);
+assert.equal(ctx.upper(result.total),'壹仟伍佰叁拾贰元陆角伍分');
+assert.equal(ctx.upper(1000105),'壹万零壹元零伍分');
+assert.equal(ctx.calculate({...data,rate:'0'}).total,99265);
+assert.equal(ctx.calculate({...data,start:'2024-02-28',end:'2024-03-01'}).days,3);
+assert.throws(()=>ctx.calculate({...data,end:'2026-02-29'}));
+assert.throws(()=>ctx.calculate({...data,rate:'3.1415'}));
+assert.throws(()=>ctx.calculate({...data,invoices:[...data.invoices,{...data.invoices[0],number:'ＤＥＭＯ-01'}]}));
+console.log('HTML calculation and syntax checks passed');
