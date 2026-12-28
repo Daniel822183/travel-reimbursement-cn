@@ -1,0 +1,3 @@
+# Only needed for PDF generation and inspection. No external model API.
+PyMuPDF>=1.24.4,<2
+reportlab>=4.1,<6
