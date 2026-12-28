@@ -1,0 +1,19 @@
+{
+  "traveler": "林小舟",
+  "start": "2026-05-11",
+  "end": "2026-05-13",
+  "rate": "180.00",
+  "issued": "2026-05-14",
+  "department": "示例部门",
+  "position": "",
+  "purpose": "项目交流（虚构示例）",
+  "route": "甲城—乙城往返",
+  "invoices": [
+    {"number":"DEMO-01","category":"车船费","date":"2026-05-11","amount":"210.00","note":"去程高铁"},
+    {"number":"DEMO-02","category":"车船费","date":"2026-05-13","amount":"210.00","note":"返程高铁"},
+    {"number":"DEMO-03","category":"住宿费","date":"2026-05-13","amount":"300.00","nights":2},
+    {"number":"DEMO-04","category":"市内交通","date":"2026-05-13","amount":"56.80","note":"网约车"},
+    {"number":"DEMO-05","category":"燃油费","date":"2026-05-11","amount":"120.35"},
+    {"number":"DEMO-06","category":"餐饮费","date":"2026-05-12","amount":"95.50"}
+  ]
+}
